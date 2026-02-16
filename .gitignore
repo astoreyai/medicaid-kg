@@ -45,8 +45,9 @@ frontend/.vite/
 .DS_Store
 Thumbs.db
 
-# --- Logs ---
+# --- Logs / Runtime ---
 *.log
+.kg.pids
 
 # --- Docker (local overrides) ---
 docker-compose.override.yml
