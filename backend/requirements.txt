@@ -1,0 +1,23 @@
+# Core API
+fastapi>=0.115.0
+python-dotenv>=1.0.0
+uvicorn[standard]>=0.34.0
+pydantic>=2.0.0
+
+# Data
+duckdb>=1.1.0
+numpy>=1.26.0
+
+# Graph
+networkx>=3.3
+
+# ML pipelines
+scikit-learn>=1.5.0
+hdbscan>=0.8.38
+scipy>=1.12.0
+
+# AI agent (optional - only needed if ANTHROPIC_API_KEY is set)
+claude-agent-sdk>=0.1.0
+
+# Static file serving
+aiofiles>=24.1.0

@@ -1,0 +1,22 @@
+services:
+  kg:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hhs-kg
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount your data directory (parquet, NPPES, settings, typology CSV)
+      - ${KG_DATA_DIR:-./data}:/app/data
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - DUCKDB_THREADS=${DUCKDB_THREADS:-4}
+      - DUCKDB_MEMORY_LIMIT=${DUCKDB_MEMORY_LIMIT:-4GB}
+      - KG_CORS_ORIGINS=${KG_CORS_ORIGINS:-http://localhost:8000}
+      # Override paths to match container layout
+      - KG_PARQUET_PATH=/app/data/medicaid_provider_spending.parquet
+      - KG_NPPES_PATH=/app/data/nppes.csv
+      - KG_SETTINGS_YAML=/app/data/settings.yaml
+      - KG_P3_TYPOLOGY_CSV=/app/data/P3_typology_assignments.csv
+    restart: unless-stopped
