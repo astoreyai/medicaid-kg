@@ -42,11 +42,16 @@ pip install -r backend/requirements.txt
 # 2. Install frontend dependencies
 cd frontend && npm ci && cd ..
 
-# 3. Configure data paths
-cp .env.example .env
-# Edit .env to point at your actual data files
+# 3. Download public data files (~15 GB total)
+python -m scripts.download_data
+# Downloads: Medicaid parquet (2.94 GB), NPPES registry (11 GB), US states GeoJSON
+# Two small files must be provided manually -- see Data Requirements below.
 
-# 4. Build the knowledge graph (~5 min on first run)
+# 4. Configure data paths
+cp .env.example .env
+# Edit .env if your data files are not in ./data/
+
+# 5. Build the knowledge graph (~5 min on first run)
 python -m scripts.build_graph
 
 # 5. Pre-compute cache (optional but recommended, ~10 min)
@@ -126,6 +131,7 @@ kg/
 │   ├── vite.config.ts
 │   └── tsconfig.json
 ├── scripts/
+│   ├── download_data.py           # Auto-download public data files
 │   ├── build_graph.py             # One-shot graph construction
 │   ├── geocode_providers.py       # NPPES → lat/lon via CBSA centroids
 │   └── warm_cache.py              # Pre-compute JSON cache (~200 files)
@@ -146,6 +152,20 @@ The application requires the following data files, configured via environment va
 | Settings YAML | `KG_SETTINGS_YAML` | ~20 KB | HCPCS code classifications (200+ codes) |
 | Typology CSV | `KG_P3_TYPOLOGY_CSV` | ~2 KB | State survivorship model classifications |
 | US States GeoJSON | `KG_GEOJSON_PATH` | ~800 KB | State boundaries for map choropleth |
+
+### Automated Download
+
+Three of the five files are publicly available and can be downloaded automatically:
+
+```bash
+python -m scripts.download_data              # Download all public files
+python -m scripts.download_data --parquet    # Medicaid parquet only
+python -m scripts.download_data --nppes      # NPPES registry only
+python -m scripts.download_data --geojson    # US states GeoJSON only
+python -m scripts.download_data --data-dir /path/to/data  # Custom output dir
+```
+
+The script downloads to `./data/` by default and skips files that already exist. The settings YAML and typology CSV are custom research files that must be provided manually.
 
 **Parquet schema** (all columns UPPERCASE):
 
